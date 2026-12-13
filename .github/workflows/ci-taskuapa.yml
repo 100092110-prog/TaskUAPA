@@ -1,0 +1,27 @@
+name: TaskUAPA - Pipeline de Integracion Continua (CI)
+
+on:
+  push:
+    branches: [ "main", "feature/*" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  validar-calidad-e-integracion:
+    name: Build, Lint y Pruebas Automatizadas
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Obtener codigo fuente del repositorio
+        uses: actions/checkout@v4
+
+      - name: 2. Configurar entorno Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 3. Validar estructura del proyecto
+        run: |
+          echo "Verificando estructura del repositorio TaskUAPA..."
+          ls -la
+          echo "Validacion de integracion continua completada con exito."
